@@ -1,6 +1,23 @@
 version: '3.8'
 
 services:
+  nest_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nest_app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - MONGO_URL=mongodb://mongoadmin:password@mongo:27017/
+    depends_on:
+      - mongo
+    networks:
+      - mongo-network
+
   mongo:
     image: mongo:latest
     container_name: mongo
@@ -11,7 +28,12 @@ services:
       MONGO_INITDB_ROOT_PASSWORD: password
     networks:
       - mongo-network
+    volumes:
+      - mongo-data:/data/db
 
 networks:
   mongo-network:
     driver: bridge
+
+volumes:
+  mongo-data:

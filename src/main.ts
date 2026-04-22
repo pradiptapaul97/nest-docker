@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 async function bootstrap() {
   try {
     const app = await NestFactory.create(AppModule);
-    await mongoose.connect("mongodb://mongoadmin:password@localhost:27017");
+    await mongoose.connect("mongodb://mongoadmin:password@mongo:27017");
     console.log("Database connected");
     await app.listen(process.env.PORT ?? 3000);
     console.log("Application is running on: ", process.env.PORT ?? 3000);
